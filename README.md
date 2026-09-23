@@ -20,8 +20,8 @@ A minimal Next.js starter demonstrating authentication with Auth.js (NextAuth), 
 cp env.example .env.local
 # set AUTH_GITHUB_ID and AUTH_GITHUB_SECRET (GitHub OAuth app credentials)
 
-yarn install
-yarn dev
+bun install
+bun run dev
 ```
 
 App: http://localhost:3000  

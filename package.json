@@ -2,6 +2,7 @@
   "name": "next-15",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "bun@1.4.2",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -14,11 +15,12 @@
   },
   "dependencies": {
     "next": "16.1.6",
-    "next-auth": "^4.24.13",
+    "next-auth": "5.0.0-beta.32",
     "react": "^19.2.4",
     "react-dom": "^19.2.4"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^25.3.5",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
