@@ -1,0 +1,7 @@
+*
+!src
+!next.config.ts
+!postcss.config.mjs
+!tsconfig.json
+!package.json
+!bun.lock

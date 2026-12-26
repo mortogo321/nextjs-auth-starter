@@ -1,0 +1,13 @@
+# The port is open on this computer only
+
+services:
+  web:
+    build: .
+    environment:
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:?run "make up", which creates .env}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?run "make up", which creates .env}
+      AUTH_GITHUB_ID: ${AUTH_GITHUB_ID:?run "make up", which creates .env}
+      AUTH_GITHUB_SECRET: ${AUTH_GITHUB_SECRET:?run "make up", which creates .env}
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+    restart: unless-stopped

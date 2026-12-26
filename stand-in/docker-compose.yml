@@ -1,0 +1,33 @@
+# With COMPOSE_FILE in .env, Docker Compose adds this to the docker-compose.yml of the app. Paths
+# start at the folder of that one.
+
+services:
+  web:
+    environment:
+      STAND_IN_URL:
+    ports:
+      - "127.0.0.1:4010:4010"
+
+  github:
+    image: oven/bun:1.5.0-alpine
+    command: ["bun", "/app/github.ts"]
+    volumes:
+      - ./stand-in:/app:ro
+    environment:
+      STAND_IN_URL:
+      STAND_IN_HOST: 0.0.0.0
+      AUTH_GITHUB_ID:
+      AUTH_GITHUB_SECRET:
+    # Shares the network of web. So http://localhost:4010 is the same server for the browser and for
+    # Next.js.
+    network_mode: service:web
+    depends_on:
+      web:
+        condition: service_started
+        restart: true
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:4010/"]
+      interval: 10s
+      start_period: 30s
+      start_interval: 1s
+    restart: unless-stopped
