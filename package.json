@@ -1,33 +1,35 @@
 {
-  "name": "next-15",
-  "version": "0.1.0",
+  "name": "nextjs-auth-starter",
+  "version": "1.0.0",
+  "description": "Sign-in with GitHub, and a page that is only for people who signed in",
+  "license": "MIT",
   "private": true,
-  "packageManager": "bun@1.4.2",
+  "packageManager": "bun@1.5.0",
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --port ${WEB_PORT:-3000}",
+    "github": "bun --watch stand-in/github.ts",
     "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
-  },
-  "overrides": {
-    "react": "$react",
-    "react-dom": "$react-dom"
+    "lint": "biome ci --error-on-warnings",
+    "fix": "biome check --write",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "bun test tests",
+    "smoke": "playwright test"
   },
   "dependencies": {
-    "next": "16.1.6",
-    "next-auth": "5.0.0-beta.32",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4"
+    "better-auth": "1.7.31",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.3",
-    "@types/node": "^25.3.5",
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
-    "eslint": "^10.0.2",
-    "eslint-config-next": "16.1.6",
-    "postcss": "^8.5.8",
-    "tailwindcss": "^4.2.1",
-    "typescript": "^5.9.3"
+    "@biomejs/biome": "2.6.11",
+    "@playwright/test": "1.66.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/bun": "1.5.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.1.2"
   }
 }
